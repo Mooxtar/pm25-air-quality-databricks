@@ -1,0 +1,65 @@
+name: air_quality_contract
+version: '1.0'
+description: Daily city-level air quality index statistics
+table: /Volumes/workspace/default/delta_lake/gold/daily_city_aqi
+owner: Mukhtar Rabayev
+generated_at: '2026-03-22T12:26:08.145966'
+schema:
+  city:
+    type: string
+    description: City name from 20 Kazakhstan cities
+    not_null: true
+  date:
+    type: datetime
+    nullable: true
+    description: Date of aggregation
+    not_null: true
+  aqi_min:
+    type: integer
+    min: 0
+    max: 500
+    nullable: true
+    description: Minimum AQI reading for city-day
+  aqi_max:
+    type: integer
+    min: 0
+    max: 500
+    nullable: true
+    description: Maximum AQI reading for city-day
+  aqi_avg:
+    type: float
+    min: 0
+    max: 500
+    nullable: true
+    description: Average AQI reading for city-day
+  aqi_median:
+    type: float
+    min: 0
+    max: 500
+    nullable: true
+    description: Median AQI reading for city-day
+  pm25_avg:
+    type: float
+    min: 0
+    max: 1000
+    nullable: true
+    description: Average PM2.5 concentration
+  readings_count:
+    type: integer
+    min: 1
+    max: 1.0
+    nullable: true
+    description: Number of AQI readings aggregated
+  dominant_pollutant_mode:
+    type: string
+    allowed_values:
+    - co
+    - o3
+    - pm25
+    - so2
+    description: Most frequent dominant pollutant for city-day
+    nullable: true
+sla:
+  freshness: 24 hours
+  completeness: '>=80% cities per day'
+  update_frequency: daily

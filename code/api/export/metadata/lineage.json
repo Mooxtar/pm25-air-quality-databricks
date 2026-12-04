@@ -1,0 +1,156 @@
+[
+  {
+    "transformation": "clean_air_quality",
+    "input_table": "bronze/aqicn",
+    "output_table": "silver/air_quality",
+    "rows_in": 20,
+    "rows_out": 20,
+    "cols_in": 20,
+    "cols_out": 25,
+    "description": "Validate AQI [0,500], flag pollutant outliers via IQR, dedup on [city, measurement_time]",
+    "recorded_at": "2026-03-22T12:20:07.998184+00:00"
+  },
+  {
+    "transformation": "clean_weather",
+    "input_table": "bronze/openmeteo",
+    "output_table": "silver/weather",
+    "rows_in": 337032,
+    "rows_out": 337032,
+    "cols_in": 15,
+    "cols_out": 19,
+    "description": "Validate temp/humidity/pressure/wind ranges, flag outliers, dedup on [city, timestamp]",
+    "recorded_at": "2026-03-22T12:20:07.999112+00:00"
+  },
+  {
+    "transformation": "clean_costs",
+    "input_table": "bronze/structured",
+    "output_table": "silver/costs",
+    "rows_in": 6881,
+    "rows_out": 420,
+    "cols_in": 24,
+    "cols_out": 15,
+    "description": "Merge 3 Excel sources (emissions, costs_by_region, current_costs), normalize regions, dedup",
+    "recorded_at": "2026-03-22T12:20:07.999720+00:00"
+  },
+  {
+    "transformation": "clean_pdf_insights",
+    "input_table": "bronze/unstructured",
+    "output_table": "silver/pdf_insights",
+    "rows_in": 598,
+    "rows_out": 896,
+    "cols_in": 16,
+    "cols_out": 6,
+    "description": "Filter garbled tables, wide-to-long pivot on year columns, categorize by topic",
+    "recorded_at": "2026-03-22T12:20:08.000253+00:00"
+  },
+  {
+    "transformation": "build_daily_city_aqi",
+    "input_table": "silver/air_quality",
+    "output_table": "gold/daily_city_aqi",
+    "rows_in": 20,
+    "rows_out": 20,
+    "cols_in": 25,
+    "cols_out": 10,
+    "description": "Group by [city, date]: aqi min/max/avg/median, pm25_avg, readings_count, dominant_pollutant mode",
+    "recorded_at": "2026-03-22T12:20:08.000765+00:00"
+  },
+  {
+    "transformation": "build_city_rankings",
+    "input_table": "silver/air_quality",
+    "output_table": "gold/city_rankings",
+    "rows_in": 20,
+    "rows_out": 40,
+    "cols_in": 25,
+    "cols_out": 7,
+    "description": "Rank cities by avg AQI within weekly and monthly periods",
+    "recorded_at": "2026-03-22T12:20:08.001270+00:00"
+  },
+  {
+    "transformation": "build_ml_features",
+    "input_table": "silver/air_quality+weather",
+    "output_table": "gold/ml_features",
+    "rows_in": 337052,
+    "rows_out": 11,
+    "cols_in": 44,
+    "cols_out": 13,
+    "description": "Inner join AQ+weather on [city, hour-floored timestamp], add temporal features",
+    "recorded_at": "2026-03-22T12:20:08.005265+00:00"
+  },
+  {
+    "transformation": "build_weather_pollution_joined",
+    "input_table": "silver/air_quality+weather",
+    "output_table": "gold/weather_pollution_joined",
+    "rows_in": 337052,
+    "rows_out": 11,
+    "cols_in": 44,
+    "cols_out": 18,
+    "description": "Wide join of AQ and weather with renamed columns for analytical queries",
+    "recorded_at": "2026-03-22T12:20:08.005846+00:00"
+  },
+  {
+    "transformation": "build_pdf_insights",
+    "input_table": "silver/pdf_insights",
+    "output_table": "gold/pdf_insights",
+    "rows_in": 896,
+    "rows_out": 896,
+    "cols_in": 6,
+    "cols_out": 7,
+    "description": "Pass-through from Silver with processing timestamp added",
+    "recorded_at": "2026-03-22T12:20:08.006398+00:00"
+  },
+  {
+    "transformation": "build_historical_emissions",
+    "input_table": "silver/costs",
+    "output_table": "gold/historical_emissions",
+    "rows_in": 420,
+    "rows_out": 420,
+    "cols_in": 15,
+    "cols_out": 9,
+    "description": "Select economic columns, sort by [region, year] for range queries",
+    "recorded_at": "2026-03-22T12:20:08.006923+00:00"
+  },
+  {
+    "transformation": "clean_air_quality_historical",
+    "input_table": "bronze/openmeteo_air_quality",
+    "output_table": "silver/air_quality_historical",
+    "rows_in": 564960,
+    "rows_out": 564960,
+    "cols_in": 9,
+    "cols_out": 11,
+    "description": "Rename pm2_5 to pm25, validate PM2.5 [0,1000] and PM10 [0,2000], flag outliers, dedup on [city, timestamp]",
+    "recorded_at": "2026-03-22T12:20:08.007513+00:00"
+  },
+  {
+    "transformation": "build_pm25_features",
+    "input_table": "silver/air_quality_historical+weather",
+    "output_table": "gold/pm25_features",
+    "rows_in": 901992,
+    "rows_out": 337032,
+    "cols_in": 30,
+    "cols_out": 23,
+    "description": "Inner join historical AQ with weather on [city, hour], add temporal and engineered features for PM2.5 model",
+    "recorded_at": "2026-03-22T12:20:08.008035+00:00"
+  },
+  {
+    "transformation": "predict_pm25",
+    "input_table": "gold/pm25_features",
+    "output_table": "gold/pm25_predictions",
+    "rows_in": 337032,
+    "rows_out": 337032,
+    "cols_in": 23,
+    "cols_out": 11,
+    "description": "XGBoost PM2.5 predictions with quantile confidence intervals (q10, q50, q90)",
+    "recorded_at": "2026-03-22T12:20:08.008553+00:00"
+  },
+  {
+    "transformation": "cross_reference_pdf",
+    "input_table": "silver/pdf_insights+gold/historical_emissions",
+    "output_table": "gold/region_profiles",
+    "rows_in": 1316,
+    "rows_out": 21,
+    "cols_in": 15,
+    "cols_out": 8,
+    "description": "Count region mentions in PDF text, cross-reference with emission data, compute Spearman correlation",
+    "recorded_at": "2026-03-22T12:20:08.009802+00:00"
+  }
+]

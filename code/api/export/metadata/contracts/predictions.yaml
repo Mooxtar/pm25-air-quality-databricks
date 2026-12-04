@@ -1,0 +1,65 @@
+name: predictions_contract
+version: '1.0'
+description: ML-generated AQI predictions for Kazakhstan cities
+table: /Volumes/workspace/default/delta_lake/gold/predictions
+owner: Mukhtar Rabayev
+generated_at: '2026-03-22T12:26:14.966280'
+schema:
+  city:
+    type: string
+    description: City name
+    not_null: true
+  timestamp:
+    type: datetime
+    nullable: true
+    description: Prediction timestamp
+    not_null: true
+  current_aqi:
+    type: integer
+    min: 0
+    max: 500
+    nullable: true
+    description: Most recent observed AQI
+  predicted_aqi:
+    type: float
+    min: 0
+    max: 500
+    nullable: true
+    description: XGBoost-predicted AQI value
+    not_null: true
+  predicted_q10:
+    type: float
+    min: 2.0
+    max: 11.79
+    nullable: true
+  predicted_q50:
+    type: float
+    min: 2.01
+    max: 87.58
+    nullable: true
+  predicted_q90:
+    type: float
+    min: 21.3
+    max: 87.78
+    nullable: true
+  prediction_interval_width:
+    type: float
+    min: 14.75
+    max: 76.14
+    nullable: true
+  residual:
+    type: float
+    min: -0.17
+    max: 0.13
+    nullable: true
+sla:
+  freshness: 6 hours
+  completeness: all 20 cities per prediction run
+  update_frequency: on-demand
+model:
+  type: XGBoost
+  target: AQI
+  cv_strategy: Leave-One-Out (n=20)
+  baselines:
+  - mean
+  - Ridge

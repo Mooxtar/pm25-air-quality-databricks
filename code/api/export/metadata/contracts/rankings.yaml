@@ -1,0 +1,47 @@
+name: rankings_contract
+version: '1.0'
+description: City rankings by average AQI over weekly and monthly periods
+table: /Volumes/workspace/default/delta_lake/gold/city_rankings
+owner: Mukhtar Rabayev
+generated_at: '2026-03-22T12:26:13.143917'
+schema:
+  city:
+    type: string
+    description: City name
+    not_null: true
+  rank:
+    type: integer
+    min: 1
+    max: 20
+    nullable: true
+    description: City rank by AQI (1=worst)
+    not_null: true
+  avg_aqi:
+    type: float
+    min: 0
+    max: 500
+    nullable: true
+    description: Average AQI for ranking period
+    not_null: true
+  period_type:
+    type: string
+    allowed_values:
+    - weekly
+    - monthly
+    description: Ranking period type
+    not_null: true
+  period_start:
+    type: datetime
+    nullable: true
+    description: Start of ranking period
+    not_null: true
+  readings:
+    type: integer
+    min: 1
+    max: 1.0
+    nullable: true
+    description: Number of readings in period
+sla:
+  freshness: 24 hours
+  completeness: 20 cities per period
+  update_frequency: daily

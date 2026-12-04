@@ -1,0 +1,77 @@
+name: weather_contract
+version: '1.0'
+description: Hourly weather observations for Kazakhstan cities
+table: /Volumes/workspace/default/delta_lake/silver/weather
+owner: Mukhtar Rabayev
+generated_at: '2026-03-22T12:26:10.081089'
+schema:
+  timestamp:
+    type: datetime
+    nullable: true
+    description: Observation timestamp (UTC)
+    not_null: true
+  temperature_c:
+    type: float
+    min: -60
+    max: 60
+    nullable: true
+    description: Temperature in Celsius
+  humidity_pct:
+    type: integer
+    min: 0
+    max: 100
+    nullable: true
+    description: Relative humidity percentage
+  wind_speed_ms:
+    type: float
+    min: 0
+    max: 200
+    nullable: true
+    description: Wind speed in meters per second
+  wind_direction_deg:
+    type: integer
+    min: 0
+    max: 360
+    nullable: true
+    description: Wind direction in degrees
+  pressure_hpa:
+    type: float
+    min: 800
+    max: 1100
+    nullable: true
+    description: Surface pressure in hectopascals
+  precipitation_mm:
+    type: float
+    min: 0
+    max: 500
+    nullable: true
+    description: Hourly precipitation in millimeters
+  cloud_cover_pct:
+    type: integer
+    min: 0
+    max: 100
+    nullable: true
+    description: Cloud cover percentage
+  weather_code:
+    type: integer
+    min: 0.0
+    max: 75.0
+    nullable: true
+  city:
+    type: string
+    description: City name
+    not_null: true
+  latitude:
+    type: float
+    min: 42.34
+    max: 54.88
+    nullable: true
+  longitude:
+    type: float
+    min: 51.88
+    max: 82.63
+    nullable: true
+sla:
+  freshness: 2 hours
+  completeness: '>=90% cities per hour'
+  update_frequency: hourly

@@ -1,0 +1,110 @@
+{
+  "features": [
+    {
+      "feature": "pressure_hpa",
+      "mean_abs_shap": 6.8004
+    },
+    {
+      "feature": "pm25",
+      "mean_abs_shap": 5.736
+    },
+    {
+      "feature": "pressure_deviation",
+      "mean_abs_shap": 5.7051
+    },
+    {
+      "feature": "o3",
+      "mean_abs_shap": 3.4148
+    },
+    {
+      "feature": "pm10",
+      "mean_abs_shap": 1.4256
+    },
+    {
+      "feature": "no2",
+      "mean_abs_shap": 0.588
+    },
+    {
+      "feature": "wind_direction_deg",
+      "mean_abs_shap": 0.4281
+    },
+    {
+      "feature": "so2",
+      "mean_abs_shap": 0.3053
+    },
+    {
+      "feature": "wind_dir_cos",
+      "mean_abs_shap": 0.2764
+    },
+    {
+      "feature": "wind_dir_sin",
+      "mean_abs_shap": 0.242
+    },
+    {
+      "feature": "co",
+      "mean_abs_shap": 0.2369
+    },
+    {
+      "feature": "humidity_pct",
+      "mean_abs_shap": 0.1895
+    },
+    {
+      "feature": "temperature_c",
+      "mean_abs_shap": 0.1539
+    },
+    {
+      "feature": "cloud_cover_pct",
+      "mean_abs_shap": 0.068
+    },
+    {
+      "feature": "temp_humidity_interaction",
+      "mean_abs_shap": 0.0537
+    },
+    {
+      "feature": "wind_speed_ms",
+      "mean_abs_shap": 0.03
+    },
+    {
+      "feature": "precipitation_mm",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "is_calm_wind",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "lat",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "day_of_week",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "month",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "is_winter",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "is_heating_season",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "top_feature": "pressure_hpa",
+  "computed_at": "2026-03-17T07:18:57.440021+00:00"
+}

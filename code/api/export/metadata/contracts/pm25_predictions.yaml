@@ -1,0 +1,67 @@
+name: pm25_predictions_contract
+version: '1.0'
+description: PM2.5 predictions with confidence intervals from weather-based model
+table: /Volumes/workspace/default/delta_lake/gold/pm25_predictions
+owner: Mukhtar Rabayev
+generated_at: '2026-03-22T12:26:19.126687'
+schema:
+  city:
+    type: string
+    description: City name
+    not_null: true
+  timestamp:
+    type: datetime
+    nullable: true
+    description: Prediction timestamp
+    not_null: true
+  actual_pm25:
+    type: float
+    min: 0
+    max: 1000
+    nullable: true
+    description: Observed PM2.5
+  predicted_pm25:
+    type: float
+    min: -50
+    max: 1000
+    nullable: true
+    description: XGBoost predicted PM2.5
+    not_null: true
+  predicted_q10:
+    type: float
+    min: -50
+    max: 1000
+    nullable: true
+    description: 10th percentile prediction
+  predicted_q50:
+    type: float
+    min: 0.87
+    max: 44.69
+    nullable: true
+  predicted_q90:
+    type: float
+    min: -50
+    max: 1000
+    nullable: true
+    description: 90th percentile prediction
+  prediction_interval_width:
+    type: float
+    min: 4.68
+    max: 64.92
+    nullable: true
+  residual:
+    type: float
+    min: -33.34
+    max: 187.82
+    nullable: true
+sla:
+  freshness: 12 hours
+  completeness: 20 cities
+  update_frequency: on-demand
+model:
+  type: XGBoost
+  target: PM2.5
+  cv_strategy: TimeSeriesSplit (n_splits=5)
+  baselines:
+  - mean
+  - Ridge

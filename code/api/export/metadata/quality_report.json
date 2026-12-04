@@ -1,0 +1,74 @@
+[
+  {
+    "table": "air_quality",
+    "layer": "silver",
+    "success": true,
+    "total_expectations": 5,
+    "passed": 5,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "weather",
+    "layer": "silver",
+    "success": true,
+    "total_expectations": 6,
+    "passed": 6,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "costs",
+    "layer": "silver",
+    "success": true,
+    "total_expectations": 3,
+    "passed": 3,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "pdf_insights_statistics",
+    "layer": "silver",
+    "success": true,
+    "total_expectations": 2,
+    "passed": 2,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "pdf_insights_tables",
+    "layer": "silver",
+    "success": true,
+    "total_expectations": 2,
+    "passed": 2,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "daily_city_aqi",
+    "layer": "gold",
+    "success": true,
+    "total_expectations": 6,
+    "passed": 6,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "pm25_features",
+    "layer": "gold",
+    "success": true,
+    "total_expectations": 4,
+    "passed": 4,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  {
+    "table": "pm25_predictions",
+    "layer": "gold",
+    "success": true,
+    "total_expectations": 4,
+    "passed": 4,
+    "failed": 0,
+    "success_rate": 100.0
+  }
+]

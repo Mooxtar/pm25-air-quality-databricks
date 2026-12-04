@@ -1,0 +1,61 @@
+{
+  "feature_columns": [
+    "pm25",
+    "pm10",
+    "no2",
+    "so2",
+    "co",
+    "o3",
+    "temperature_c",
+    "humidity_pct",
+    "wind_speed_ms",
+    "pressure_hpa",
+    "precipitation_mm",
+    "cloud_cover_pct",
+    "wind_direction_deg",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "temp_humidity_interaction",
+    "is_calm_wind",
+    "pressure_deviation",
+    "lat",
+    "hour_of_day",
+    "day_of_week",
+    "month",
+    "is_winter",
+    "is_heating_season",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "best_xgb_params": {
+    "max_depth": 3,
+    "learning_rate": 0.06167697549316825,
+    "n_estimators": 133,
+    "subsample": 0.7535671961184734,
+    "colsample_bytree": 0.6082791111943446,
+    "reg_alpha": 0.0029413680260485867,
+    "reg_lambda": 0.021478224838885642
+  },
+  "best_ridge_alpha": 2.943137827236837,
+  "metrics": {
+    "baseline": {
+      "rmse": 29.9064,
+      "mae": 24.2368,
+      "r2": -0.108
+    },
+    "ridge": {
+      "rmse": 13.4278,
+      "mae": 3.9086,
+      "r2": 0.7766
+    },
+    "xgboost": {
+      "rmse": 11.7361,
+      "mae": 4.8418,
+      "r2": 0.8294
+    }
+  },
+  "n_samples": 20,
+  "n_features": 26,
+  "model_version": "20260316_161903",
+  "trained_at": "2026-03-16T16:19:03.211039+00:00"
+}

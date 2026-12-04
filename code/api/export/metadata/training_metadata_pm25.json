@@ -1,0 +1,66 @@
+{
+  "feature_columns": [
+    "temperature_c",
+    "humidity_pct",
+    "wind_speed_ms",
+    "wind_direction_deg",
+    "pressure_hpa",
+    "precipitation_mm",
+    "cloud_cover_pct",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "temp_humidity_interaction",
+    "is_calm_wind",
+    "pressure_deviation",
+    "hour_of_day",
+    "day_of_week",
+    "month",
+    "is_winter",
+    "is_heating_season",
+    "hour_sin",
+    "hour_cos",
+    "city_encoded"
+  ],
+  "target": "pm25",
+  "best_xgb_params": {
+    "max_depth": 8,
+    "learning_rate": 0.011107074859999812,
+    "n_estimators": 246,
+    "subsample": 0.6012045786216793,
+    "colsample_bytree": 0.5185766914088724,
+    "reg_alpha": 0.00600159384492827,
+    "reg_lambda": 4.423451521499431
+  },
+  "best_ridge_alpha": 987.9618548868799,
+  "metrics": {
+    "baseline": {
+      "rmse": 11.4561,
+      "mae": 7.7765,
+      "r2": -0.0749
+    },
+    "ridge": {
+      "rmse": 8.9579,
+      "mae": 6.4941,
+      "r2": 0.3427
+    },
+    "xgboost": {
+      "rmse": 7.303,
+      "mae": 5.2756,
+      "r2": 0.5632
+    }
+  },
+  "n_train": 313056,
+  "n_test": 23976,
+  "n_features": 20,
+  "n_cities": 12,
+  "train_date_range": [
+    "2023-01-01",
+    "2025-12-22"
+  ],
+  "test_date_range": [
+    "2025-12-23",
+    "2026-03-22"
+  ],
+  "model_version": "20260322_114148",
+  "trained_at": "2026-03-22T11:41:48.824029+00:00"
+}

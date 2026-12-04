@@ -1,0 +1,86 @@
+{
+  "features": [
+    {
+      "feature": "wind_speed_ms",
+      "mean_abs_shap": 1.0375
+    },
+    {
+      "feature": "pressure_hpa",
+      "mean_abs_shap": 1.0056
+    },
+    {
+      "feature": "city_encoded",
+      "mean_abs_shap": 0.8664
+    },
+    {
+      "feature": "month",
+      "mean_abs_shap": 0.8306
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.531
+    },
+    {
+      "feature": "pressure_deviation",
+      "mean_abs_shap": 0.5006
+    },
+    {
+      "feature": "temp_humidity_interaction",
+      "mean_abs_shap": 0.4371
+    },
+    {
+      "feature": "is_winter",
+      "mean_abs_shap": 0.3753
+    },
+    {
+      "feature": "humidity_pct",
+      "mean_abs_shap": 0.3083
+    },
+    {
+      "feature": "wind_dir_sin",
+      "mean_abs_shap": 0.3044
+    },
+    {
+      "feature": "cloud_cover_pct",
+      "mean_abs_shap": 0.2224
+    },
+    {
+      "feature": "is_heating_season",
+      "mean_abs_shap": 0.2047
+    },
+    {
+      "feature": "wind_direction_deg",
+      "mean_abs_shap": 0.1955
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.1836
+    },
+    {
+      "feature": "temperature_c",
+      "mean_abs_shap": 0.179
+    },
+    {
+      "feature": "wind_dir_cos",
+      "mean_abs_shap": 0.1711
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.0725
+    },
+    {
+      "feature": "precipitation_mm",
+      "mean_abs_shap": 0.0714
+    },
+    {
+      "feature": "is_calm_wind",
+      "mean_abs_shap": 0.0417
+    },
+    {
+      "feature": "day_of_week",
+      "mean_abs_shap": 0.0279
+    }
+  ],
+  "top_feature": "wind_speed_ms",
+  "computed_at": "2026-03-22T12:00:45.044808+00:00"
+}
